@@ -1,7 +1,7 @@
 ## 新規ユーザー登録API
 
 - ユーザーが新規登録してきた場合の登録
-  - [URL] POST http://xxx.xxx.xxx.xxx:8888/api/v1/users/signup
+  - [URL] POST http://xxx.xxx.xxx.xxx:3000/api/v1/users/signup
 
 - パラメータ  
 
@@ -21,7 +21,7 @@
 ## ユーザー認証API
 
 - ユーザーの認証API
-  - [URL] GET http://xxx.xxx.xxx.xxx:8888/api/v1/users/signin?email=xxx&password=xxx
+  - [URL] GET http://xxx.xxx.xxx.xxx:3000/api/v1/users/signin?email=xxx&password=xxx
 
 - パラメータ  
 
@@ -43,14 +43,18 @@
   - IN :プロフィール情報
   - OUT:更新の成功可否
 
-## 画像アップロードAPI
+## S3画像アップロードAPI
+
+- S3画像アップロードAPI
+  - [URL] POST http://xxx.xxx.xxx.xxx:3000/api/v1/file
 
 - パラメータ  
 
 |パラメータ名|内容|
 |--|--|
-|email |ユーザーのemail|
-|password|パスワード|
+|ID |ユーザーのemail|
+|Name|パスワード|
+|Base64|画像のバイナリをBase64形式に変換したもの|
 
 - レスポンス
 
@@ -58,3 +62,8 @@
 |--|--|
 |200|IDとパスワード一致|
 |401|IDパスワード不一致|
+
+|body|内容|
+|--|--|
+|url|登録したURLが返却される|
+
